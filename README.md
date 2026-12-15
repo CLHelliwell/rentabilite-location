@@ -361,7 +361,7 @@ simulateur produit un résultat après clic sur « Simuler ».
 | Workflow | Déclenchement | Étapes | Secrets |
 | --- | --- | --- | --- |
 | [ci.yaml](.github/workflows/ci.yaml) — *Contrôle qualité* | push et pull request sur `main`, manuel | 1. compilation Python · 2. build des 3 images Docker · 3. démarrage de l'API et test de `/health`, `/predict` (cas valide et refus 422) · 4. tests pytest des pages Streamlit | aucun |
-| [etl.yaml](.github/workflows/etl.yaml) — *ETL en simulation* | manuel + le 1er de chaque mois à 03:00 UTC | ETL dans Docker avec `DRY_RUN=true` : extract sauté, transform et contrôles qualité réels, load remplacé par un export CSV | les 4 secrets AWS (lecture S3) |
+| [etl.yaml](.github/workflows/etl.yaml) — *ETL en simulation* | manuel + le 1er de chaque mois à 03:00 UTC | ETL dans Docker avec `DRY_RUN=true` : extract sauté, transform et contrôles qualité réels, load remplacé par un export CSV | les 4 secrets AWS (lecture S3) | - à modifier
 
 Le workflow ETL ne modifie rien : il sert de **contrôle mensuel** des données déjà
 présentes dans S3. Si elles sont cassées ou si un contrôle qualité échoue, le job échoue
